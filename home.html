@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصفوفة خوارزميات التكرار المتباعد SRS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: #fafaf9; 
+            color: #292524; 
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        th { position: sticky; top: 0; background-color: #f5f5f4; z-index: 10; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <header class="mb-10 text-center md:text-right border-b border-stone-300 pb-6">
+            <h1 class="text-2xl md:text-4xl font-bold text-stone-800 mb-2">مصفوفة خوارزميات التكرار المتباعد</h1>
+            <h2 class="text-lg text-stone-500 font-medium tracking-wide">تحليل مقارن: ConjuGato, Verbecc, Ella Verbs, Univerbal</h2>
+        </header>
+
+        <section class="mb-12 bg-white rounded-xl shadow-sm border border-stone-200 p-6 md:p-8">
+            <h3 class="text-xl text-stone-800 font-semibold mb-4">نظرة عامة تنفيذية</h3>
+            <p class="text-stone-600 leading-relaxed max-w-4xl text-sm md:text-base">
+                يقدم هذا التقرير التفاعلي تفكيكاً تقنياً لخوارزميات نظام التكرار المتباعد (SRS) التي تدير أربعة تطبيقات متخصصة في تعلم اللغات. بينما يعتمد نظام SRS التقليدي على تقييم البطاقات التعليمية (مثل SM-2)، تقوم التطبيقات الحديثة بتكييف هذه النماذج للمجموعات النحوية الصغرى (تصريف الأفعال) أو توظيف نماذج اللغة الكبيرة (LLMs) للتكرار المعتمد على السياق.
+            </p>
+        </section>
+
+        <section class="mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div>
+                    <h3 class="text-xl text-stone-800 font-semibold">المصفوفة التقنية للميزات</h3>
+                    <p class="text-stone-500 text-sm mt-1">تصفية حسب التركيز الخوارزمي لتضييق نطاق المقارنة.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn px-3 py-1.5 bg-stone-800 text-white text-xs md:text-sm rounded-md transition-colors" data-filter="all">الكل</button>
+                    <button class="filter-btn px-3 py-1.5 bg-stone-200 text-stone-700 text-xs md:text-sm rounded-md transition-colors" data-filter="core">المنطق الأساسي</button>
+                    <button class="filter-btn px-3 py-1.5 bg-stone-200 text-stone-700 text-xs md:text-sm rounded-md transition-colors" data-filter="data">بنية البيانات</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-stone-200">
+                <table class="min-w-full text-right text-xs md:text-sm whitespace-nowrap">
+                    <thead class="uppercase tracking-wider border-b border-stone-200 text-stone-500 font-semibold">
+                        <tr>
+                            <th class="px-4 py-4">المتجه التقني</th>
+                            <th class="px-4 py-4 border-r border-stone-200 bg-stone-50 text-stone-800">ConjuGato</th>
+                            <th class="px-4 py-4 border-r border-stone-200 bg-stone-50 text-stone-800">Verbecc</th>
+                            <th class="px-4 py-4 border-r border-stone-200 bg-stone-50 text-stone-800">Ella Verbs</th>
+                            <th class="px-4 py-4 border-r border-stone-200 bg-stone-50 text-teal-800">Univerbal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-body" class="divide-y divide-stone-200">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h3 class="text-xl text-stone-800 font-semibold mb-2">نمذجة متجهات الخوارزمية</h3>
+            <p class="text-stone-600 mb-8 max-w-3xl text-sm">
+                تصوير الأولويات الهيكلية لكل خوارزمية. النماذج التقليدية تركز على الفواصل الزمنية الصارمة، بينما النماذج المعتمدة على الذكاء الاصطناعي تركز على السياق ومعالجة التلاشي الديناميكي.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 flex flex-col items-center">
+                    <h4 class="text-base font-medium text-stone-800 mb-4 w-full text-center">تخصيص التركيز متعدد المتغيرات</h4>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-[10px] text-stone-500 mt-4 text-center">يقيس سلوك الخوارزمية عبر 5 أبعاد: التكيف، صرامة الفترات، الاعتماد على السياق، دقة المدخلات، وعقوبة النسيان.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 flex flex-col items-center">
+                    <h4 class="text-base font-medium text-stone-800 mb-4 w-full text-center">محاكاة معالجة تلاشي الاحتفاظ بالمعلومات</h4>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                    <p class="text-[10px] text-stone-500 mt-4 text-center">يوضح تحفيز مراجعة الذاكرة بناءً على النجاح المتتالي في الاسترجاع.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h3 class="text-xl text-stone-800 font-semibold mb-6">الغوص في البنية الهيكلية</h3>
+            
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-stone-200 pb-2">
+                <button class="tab-btn px-4 py-2 text-xs md:text-sm font-medium text-teal-700 border-b-2 border-teal-700 transition-all" data-target="tab-conjugato">ConjuGato (متغير SM-2)</button>
+                <button class="tab-btn px-4 py-2 text-xs md:text-sm font-medium text-stone-500 border-b-2 border-transparent hover:text-stone-700 transition-all" data-target="tab-verbecc">Verbecc (منطق Leitner)</button>
+                <button class="tab-btn px-4 py-2 text-xs md:text-sm font-medium text-stone-500 border-b-2 border-transparent hover:text-stone-700 transition-all" data-target="tab-ella">Ella Verbs (Hybrid FSRS)</button>
+                <button class="tab-btn px-4 py-2 text-xs md:text-sm font-medium text-stone-500 border-b-2 border-transparent hover:text-stone-700 transition-all" data-target="tab-univerbal">Univerbal (LLM Implicit)</button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 md:p-8 min-h-[250px]">
+                
+                <div id="tab-conjugato" class="tab-content active">
+                    <h4 class="text-lg font-semibold text-stone-800 mb-3 flex items-center gap-2">تنفيذ ConjuGato</h4>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">المنطق الأساسي</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يعمل على نسخة معدلة من خوارزمية SM-2. يتم التوسع في الفترات الزمنية بشكل أسي بناءً على نجاح تحديد الزمن النحوي.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">عقد البيانات</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">بنية البيانات معزولة لكل فعل وزمن بشكل مستقل؛ إتقان فعل في زمن معين لا يؤثر بشكل كبير على معامل السهولة (EF) لنفس الفعل في زمن آخر.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-verbecc" class="tab-content">
+                    <h4 class="text-lg font-semibold text-stone-800 mb-3 flex items-center gap-2">تنفيذ Verbecc</h4>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">المنطق الأساسي</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يعتمد بشكل أساسي على نظام "Leitner Box". تتحرك العناصر عبر فترات محددة مسبقاً، ويكون نموذج منحنى النسيان خطياً أكثر منه أسياً.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">عقد البيانات</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يركز على التعرف على الأنماط عبر نهايات الأفعال بدلاً من المفردات المعزولة. يتم التباعد بناءً على القواعد المورفولوجية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-ella" class="tab-content">
+                    <h4 class="text-lg font-semibold text-stone-800 mb-3 flex items-center gap-2">تنفيذ Ella Verbs</h4>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">المنطق الأساسي</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يستخدم نهجاً هجيناً يمزج بين عوامل السهولة في SM-2 ومفاهيم FSRS. يتضمن نظام عقوبات تدريجي عند النسيان بدلاً من إعادة التعيين الكامل.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">عقد البيانات</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يحافظ على قاعدة بيانات مترابطة لإتقان الفعل، حيث يقوم بتعديل فترات الجدولة للأفعال الجديدة بناءً على إتقان الأنماط المشابهة سابقاً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-univerbal" class="tab-content">
+                    <h4 class="text-lg font-semibold text-teal-800 mb-3 flex items-center gap-2">تنفيذ Univerbal</h4>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">المنطق الأساسي</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">يتخلى تماماً عن الجدولة الرياضية للفترات. يستخدم نماذج لغوية (LLM) لضخ مفاهيم مستهدفة ديناميكياً داخل المحادثة بناءً على احتمالية النسيان.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-700 mb-2">عقد البيانات</h5>
+                            <p class="text-stone-600 text-xs leading-relaxed">البيانات تعتمد كلياً على السياق. التباعد لا يقاس بالأيام، بل "بالأدوار الحوارية" والأهمية الدلالية داخل المحادثة.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const matrixData = [
+            { feature: 'نموذج الخوارزمية الأساسي', category: 'core', conjugato: 'متغير SM-2', verbecc: 'نظام Leitner', ella: 'هجين SM-2 / FSRS', univerbal: 'تباعد ضمني LLM' },
+            { feature: 'رياضيات منحنى النسيان', category: 'core', conjugato: 'تلاشي أسي', verbecc: 'وظيفة خطية متدرجة', ella: 'مصفوفة استقرار ديناميكية', univerbal: 'وزن سياقي احتمالي' },
+            { feature: 'تطور الفواصل الزمنية', category: 'core', conjugato: '1، 3، 7، 21 يوماً...', verbecc: 'صناديق ثابتة (1, 2, 4 أيام)', ella: 'تحجيم كسري', univerbal: 'غير متاح (أدوار حوارية)' },
+            { feature: 'عقوبة النسيان', category: 'core', conjugato: 'قاسية (إعادة للصفر)', verbecc: 'قاسية (إعادة للصندوق 1)', ella: 'تدريجية (تقليل كسري)', univerbal: 'إعادة تحفيز فورية بالسياق' },
+            { feature: 'متجه مدخلات المستخدم', category: 'data', conjugato: 'ثنائي (أعرف/لا أعرف)', verbecc: 'مطابقة نص صريح', ella: 'تقييم متعدد / مطابقة نص', univerbal: 'صوت/نص مفتوح النهاية' },
+            { feature: 'الاعتماد على السياق', category: 'data', conjugato: 'منخفض (أفعال معزولة)', verbecc: 'منخفض (قواعد نحوية)', ella: 'متوسط (سياق الجملة)', univerbal: 'عالي (توليد دلالي)' },
+            { feature: 'التجميع المورفولوجي', category: 'data', conjugato: 'تتبع مستقل', verbecc: 'تجميع حسب النمط', ella: 'رسم خرائط علائقية', univerbal: 'تحليل نحوي (Parsing)' },
+            { feature: 'التكيف مع المراجعة المفرطة', category: 'core', conjugato: 'منخفض (جدول جامد)', verbecc: 'منخفض (خطوات ثابتة)', ella: 'عالي (تحسين FSRS)', univerbal: 'عالي (توليد برومبت ديناميكي)' }
+        ];
+
+        function renderTable(filterStr) {
+            const tbody = document.getElementById('matrix-body');
+            tbody.innerHTML = '';
+            const filteredData = filterStr === 'all' ? matrixData : matrixData.filter(item => item.category === filterStr);
+            filteredData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-stone-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-4 py-4 font-bold text-stone-800">${row.feature}</td>
+                    <td class="px-4 py-4 border-r border-stone-200 text-stone-600">${row.conjugato}</td>
+                    <td class="px-4 py-4 border-r border-stone-200 text-stone-600">${row.verbecc}</td>
+                    <td class="px-4 py-4 border-r border-stone-200 text-stone-600">${row.ella}</td>
+                    <td class="px-4 py-4 border-r border-stone-200 text-teal-700 font-bold">${row.univerbal}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-stone-800', 'text-white');
+                    b.classList.add('bg-stone-200', 'text-stone-700');
+                });
+                e.target.classList.remove('bg-stone-200', 'text-stone-700');
+                e.target.classList.add('bg-stone-800', 'text-white');
+                renderTable(e.target.dataset.filter);
+            });
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('text-teal-700', 'border-teal-700');
+                    b.classList.add('text-stone-500', 'border-transparent');
+                });
+                e.target.classList.remove('text-stone-500', 'border-transparent');
+                e.target.classList.add('text-teal-700', 'border-teal-700');
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                const targetId = e.target.dataset.target;
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        function initCharts() {
+            Chart.defaults.font.family = "'Noto Sans Arabic', sans-serif";
+            Chart.defaults.color = '#78716c';
+
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['التكيف', 'صرامة الفترة', 'الاعتماد على السياق', 'دقة المدخلات', 'عقوبة النسيان'],
+                    datasets: [
+                        { label: 'ConjuGato', data: [3, 8, 2, 2, 1], borderColor: '#a8a29e', backgroundColor: 'rgba(168, 162, 158, 0.2)', borderWidth: 2 },
+                        { label: 'Ella Verbs', data: [7, 6, 5, 7, 6], borderColor: '#44403c', backgroundColor: 'rgba(68, 64, 60, 0.2)', borderWidth: 2 },
+                        { label: 'Univerbal', data: [9, 1, 10, 9, 8], borderColor: '#0f766e', backgroundColor: 'rgba(15, 118, 110, 0.3)', borderWidth: 2 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { angleLines: { color: '#e7e5e4' }, grid: { color: '#e7e5e4' }, pointLabels: { font: { size: 10 } }, ticks: { display: false, min: 0, max: 10 } } },
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                }
+            });
+
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['المراجعة 1', 'المراجعة 2', 'المراجعة 3', 'المراجعة 4', 'المراجعة 5'],
+                    datasets: [
+                        { label: 'SM-2 (ConjuGato)', data: [1, 4, 11, 26, 50], borderColor: '#a8a29e', tension: 0.4, fill: false },
+                        { label: 'الهجين (Ella)', data: [1, 3, 8, 18, 35], borderColor: '#44403c', borderDash: [5, 5], tension: 0.4, fill: false },
+                        { label: 'سياق LLM (Univerbal)', data: [1, 2, 4, 7, 12], borderColor: '#0f766e', tension: 0.6, fill: true, backgroundColor: 'rgba(15, 118, 110, 0.1)' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { title: { display: true, text: 'الأيام حتى المراجعة القادمة' }, grid: { color: '#f5f5f4' } }, x: { grid: { display: false } } },
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable('all');
+            initCharts();
+        });
+    </script>
+</body>
+</html>
